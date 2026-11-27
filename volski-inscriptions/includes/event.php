@@ -12,7 +12,27 @@ add_shortcode( 'volski_evenement', 'volski_event_shortcode' );
 
 /** Texte libre en paragraphes (sans HTML saisi). */
 function volski_paras( $text ) {
-	return wpautop( esc_html( trim( (string) $text ) ) );
+	return wpautop( volski_linkify( trim( (string) $text ) ) );
+}
+
+/**
+ * Texte sûr avec liens cliquables : « [texte](https://…) », adresses web et e-mails collés tels quels.
+ * Tout le reste est affiché comme du texte (aucun HTML saisi n'est interprété).
+ */
+function volski_linkify( $text ) {
+	$html = esc_html( (string) $text );
+	$html = preg_replace_callback(
+		'~\[([^\]\n]{1,120})\]\((https?://[^\s)]+|mailto:[^\s)]+)\)~u',
+		function ( $m ) {
+			$url = esc_url( html_entity_decode( $m[2], ENT_QUOTES ) );
+			return $url ? '<a href="' . $url . '" target="_blank" rel="noopener">' . $m[1] . '</a>' : $m[0];
+		},
+		$html
+	);
+	$html = make_clickable( $html );
+	// Les adresses collées s'ouvrent aussi dans un nouvel onglet.
+	$html = preg_replace( '~<a href="(https?://[^"]+)" rel="nofollow">~', '<a href="$1" target="_blank" rel="nofollow noopener">', $html );
+	return wp_kses( $html, array( 'a' => array( 'href' => true, 'target' => true, 'rel' => true ) ) );
 }
 
 /**
@@ -40,9 +60,9 @@ function volski_programme_html( $text ) {
 			$open  = true;
 		}
 		if ( preg_match( '/^(.{1,25}?)\s+[:–-]\s+(.+)$/u', $line, $m ) ) {
-			$html .= '<li><span class="volski-time">' . esc_html( $m[1] ) . '</span><span>' . esc_html( $m[2] ) . '</span></li>';
+			$html .= '<li><span class="volski-time">' . esc_html( $m[1] ) . '</span><span>' . volski_linkify( $m[2] ) . '</span></li>';
 		} else {
-			$html .= '<li><span class="volski-time"></span><span>' . esc_html( $line ) . '</span></li>';
+			$html .= '<li><span class="volski-time"></span><span>' . volski_linkify( $line ) . '</span></li>';
 		}
 	}
 	return $html . ( $open ? '</ol>' : '' );
@@ -100,7 +120,7 @@ function volski_event_shortcode() {
 					<?php endif; ?>
 					<?php if ( $s['contact'] ) : ?>
 						<dt>Contact</dt>
-						<dd><?php echo nl2br( esc_html( $s['contact'] ) ); ?></dd>
+						<dd><?php echo nl2br( volski_linkify( $s['contact'] ) ); // phpcs:ignore ?></dd>
 					<?php endif; ?>
 				</dl>
 				<?php endif; ?>

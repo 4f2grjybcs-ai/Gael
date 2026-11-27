@@ -44,7 +44,8 @@ function volski_send_emails( $r ) {
 	// Au participant. Les réponses partent vers l'organisateur.
 	$body = $s['message_confirm'] . "\n\n— Récapitulatif de ton inscription —\n" . volski_recap( $r );
 	if ( '' !== trim( $s['infos'] ) ) {
-		$body .= "\n\n" . $s['infos'];
+		// Dans l'e-mail (texte brut), « [texte](https://…) » devient « texte : https://… ».
+		$body .= "\n\n" . preg_replace( '~\[([^\]\n]{1,120})\]\(((?:https?|mailto):[^\s)]+)\)~u', '$1 : $2', $s['infos'] );
 	}
 	wp_mail( $r['email'], 'Inscription confirmée – ' . $name, $body, array( 'Reply-To: ' . $orga ) );
 

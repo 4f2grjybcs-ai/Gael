@@ -16,6 +16,8 @@ Inscription en ligne à une compétition de vol et ski, avec un espace réservé
 
 **Page de l'événement** : bannière (photo ou couleur) avec dates, lieu et bouton « Liste des inscrits » (avec le nombre d'inscrits), présentation, programme heure par heure, infos pratiques avec lien vers la carte, tarifs par catégorie et options.
 
+**Liens dans les textes** (Présentation, Programme, Infos pratiques, Contact) : colle une adresse (`https://…`) ou écris `[texte du lien](https://…)` ; les adresses e-mail deviennent aussi cliquables.
+
 **Catégories et tarifs** (tout se modifie dans Infos compétition : renommer, ajouter, retirer) :
 - **Catégories** (par défaut Solo normal, Parakite, Biplace) : chaque pilote en choisit une seule ; « Passager » demande le nom du passager (ex. Biplace) ; le prix est facultatif.
 - **Tarifs** : les cartes à sélectionner sur la page (une par ligne, dans l'ordre choisi avec les flèches ↑ ↓ de l'admin), par ex. **Inscription 35.–** (obligatoire, toujours incluse), **Souper 40.–**, **+1 au souper** (seulement avec le souper), **Abonnement télécabine**. Un tarif avec un maximum de plus de 1 (ex. 3 soupers) se règle en touchant la carte : ×1, ×2, ×3, puis retour à 0. Un encadré **Total** se met à jour en direct. Prix en CHF.
